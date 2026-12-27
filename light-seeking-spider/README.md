@@ -1,24 +1,39 @@
-# Overview
+# Light Seeking Spider
 
-Spider model that moves towards different colored lights in a room, it can't climb walls. User can control the camera and toggle the lights on and off using a context menu. There are four lights located in each corner: red, white, green, and blue.
+![](preview.jpg)
 
-## Requirements
+You are the spider. Four coloured lamps burn in the corners of a workshop. Drain them all, then escape through
+the vent in the ceiling. Every lamp that goes out makes the room darker, and calls in another hunter.
 
-- C++ compiler (g++)
-- OpenGL
-- FreeGLUT
+## Controls
 
-## Usage
+| Input | Action |
+| --- | --- |
+| W A S D | Crawl, on any surface |
+| Mouse | Look |
+| Shift | Sprint (hunters hear it) |
+| Space | Jump where you look |
+| Right click | Zip along a thread to the crosshair |
+| Left click | Shoot a web |
+| Esc | Pause |
 
-Open project directory, run this command to compile an executable: 
-```bash
-g++ main.cpp -o main.exe -lfreeglut -lopengl32 -lglu32
-```
+## Tips
 
-- Arrow Keys: Move the camera.
-- W/S: Move the camera vertically.
-- Right Click: Open light control menu.
+- The eye at the bottom shows how visible you are. Shadows hide you.
+- Torch colours: blue is patrolling, amber is searching, red has found you.
+- A webbed hunter is helpless for a few seconds. Touch it to destroy it.
+- Flies restore health and silk. They like the lamps too.
+- Draining a lamp is noisy.
 
-## The End
+## Code
 
-That's it! Have fun, kids.
+| File | Contents |
+| --- | --- |
+| `game.rs` | Rules (`Hunt`) and screens, input, sound (`SpiderGame`) |
+| `spider.rs`, `legs.rs` | Movement on surfaces; stepping and inverse kinematics |
+| `bots.rs`, `nav.rs`, `combat.rs` | Hunters, path finding, projectiles |
+| `room.rs`, `lamps.rs`, `prey.rs` | The workshop and what is in it |
+| `camera.rs`, `render.rs`, `hud.rs` | What you see |
+| `autopilot.rs` | Plays the title screen, `--autoplay` and the tests |
+
+The original C++ program is in [legacy-cpp](legacy-cpp/README.md).
