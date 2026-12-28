@@ -11,6 +11,7 @@ Old bug XDD
 ## Modern time
 
 Two small 3D games written in Rust and OpenGL. All meshes, textures and sounds are generated in code.
+Executed files are in target/release/.
 
 | [Light Seeking Spider](light-seeking-spider/README.md) | [Paper Plane](paper-plane/README.md) |
 | --- | --- |
